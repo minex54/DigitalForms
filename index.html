@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alliance Insurance Company - Self Service Portal</title>
+    <meta name="description"
+        content="Secure access to Alliance Insurance Company digital forms including claims and onboarding">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --burgundy: #8B2332;
+            --burgundy-dark: #6B1825;
+            --burgundy-light: #A63345;
+            --blue-grey: #405C75;
+            --blue-grey-dark: #2F4558;
+            --blue-grey-light: #5A7A98;
+            --white: #FFFFFF;
+            --off-white: #F8F9FA;
+            --light-grey: #E9ECEF;
+            --text-dark: #212529;
+            --text-muted: #6C757D;
+            --success: #28A745;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--off-white);
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(90deg, var(--blue-grey-dark) 0%, var(--burgundy) 100%);
+            padding: 16px 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+            background: white;
+            padding: 4px;
+            border-radius: 8px;
+        }
+
+        .header-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .staff-login-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 10px 24px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .staff-login-btn:hover {
+            background: white;
+            color: var(--blue-grey-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--blue-grey-dark);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards Section */
+        .cards-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-top: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-card.motor {
+            border-top-color: var(--blue-grey);
+        }
+
+        .form-card.onboarding {
+            border-top-color: var(--burgundy);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .form-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--blue-grey-dark);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .form-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .card-btn.motor {
+            background: var(--blue-grey);
+        }
+
+        .card-btn.motor:hover {
+            background: var(--blue-grey-dark);
+        }
+
+        .card-btn.onboarding {
+            background: var(--burgundy);
+        }
+
+        .card-btn.onboarding:hover {
+            background: var(--burgundy-dark);
+        }
+
+        /* Info Banner */
+        .info-banner {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 20px 24px;
+            margin: 40px auto;
+            max-width: 1200px;
+            border-radius: 8px;
+        }
+
+        .info-banner p {
+            font-size: 14px;
+            color: var(--blue-grey-dark);
+            line-height: 1.6;
+        }
+
+        .info-banner strong {
+            color: var(--blue-grey-dark);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(90deg, var(--blue-grey-dark) 0%, var(--burgundy) 100%);
+            color: white;
+            text-align: center;
+            padding: 24px;
+            margin-top: 60px;
+        }
+
+        .footer p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-container {
+            background: white;
+            border-radius: 24px;
+            padding: 48px 40px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: transparent;
+            border: none;
+            font-size: 28px;
+            color: var(--text-muted);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--light-grey);
+            color: var(--text-dark);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .modal-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+        }
+
+        .modal-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .modal-header h2 {
+            color: var(--text-dark);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modal-header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05));
+            color: var(--success);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+            border: 1px solid rgba(40, 167, 69, 0.2);
+        }
+
+        /* Slider CAPTCHA */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 50px;
+            background: var(--light-grey);
+            border-radius: 25px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 2px solid var(--light-grey);
+            user-select: none;
+        }
+
+        .slider-track-text {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+            z-index: 1;
+        }
+
+        .slider-progress {
+            position: absolute;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(139, 35, 50, 0.1), rgba(139, 35, 50, 0.2));
+            z-index: 2;
+            border-radius: 25px 0 0 25px;
+            transition: background 0.3s;
+        }
+
+        .slider-progress.success {
+            background: rgba(40, 167, 69, 0.2);
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 42px;
+            height: 42px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            cursor: grab;
+            z-index: 3;
+            transition: transform 0.1s;
+        }
+
+        .slider-handle:active {
+            cursor: grabbing;
+        }
+
+        .slider-handle.success {
+            background: var(--success);
+            color: white;
+            cursor: default;
+        }
+
+        .slider-handle-icon {
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05));
+            color: var(--success);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+            border: 1px solid rgba(40, 167, 69, 0.2);
+        }
+
+        .captcha-section {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .error-message {
+            color: #DC3545;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(139, 35, 50, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-title {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-container {
+                padding: 36px 24px;
+            }
+
+            .modal-logo {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function App() {
+            const [showModal, setShowModal] = useState(false);
+            const [selectedForm, setSelectedForm] = useState(null);
+            const [sliderPos, setSliderPos] = useState(0);
+            const [isDragging, setIsDragging] = useState(false);
+            const [isVerified, setIsVerified] = useState(false);
+            const [isLoading, setIsLoading] = useState(false);
+            const [error, setError] = useState('');
+
+            const resetCaptcha = () => {
+                setSliderPos(0);
+                setIsVerified(false);
+                setError('');
+                setIsLoading(false);
+            };
+
+            const handleCardClick = (formType) => {
+                setSelectedForm(formType);
+                setShowModal(true);
+                resetCaptcha();
+            };
+
+            const handleCloseModal = () => {
+                setShowModal(false);
+                setSelectedForm(null);
+                resetCaptcha();
+            };
+
+            const startDrag = (e) => {
+                if (isVerified || isLoading) return;
+                setIsDragging(true);
+            };
+
+            const onDrag = (e) => {
+                if (!isDragging || isVerified || isLoading) return;
+                const container = document.getElementById('sliderContainer');
+                const rect = container.getBoundingClientRect();
+                const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+                let pos = clientX - rect.left - 25; // Handle center
+                const max = rect.width - 50;
+
+                pos = Math.max(0, Math.min(pos, max));
+                setSliderPos(pos);
+
+                if (pos >= max - 5) {
+                    setIsDragging(false);
+                    handleVerify();
+                }
+            };
+
+            const endDrag = () => {
+                if (isVerified || isLoading) return;
+                setIsDragging(false);
+                if (!isVerified) setSliderPos(0);
+            };
+
+            const handleVerify = () => {
+                setIsVerified(true);
+                setIsLoading(true);
+
+                setTimeout(() => {
+                    const formUrls = {
+                        claim: 'Motor_Claim_Form.html',
+                        onboarding: 'Client_Onboarding.html',
+                        motor_insurance: 'motor_insurance_form.html',
+                        travel_insurance: 'travel_insurance_form.html',
+                        domestic_proposal: 'domestic_proposal_form.html',
+                        kyc_individual: 'kyc_individual_form.html',
+                        kyc_corporate: 'kyc_corporate_form.html',
+                        hospital_cashback: 'hospital_cashback_form.html'
+                    };
+                    window.location.href = formUrls[selectedForm];
+                }, 800);
+            };
+
+            const handleStaffLogin = () => {
+                window.location.href = '/admin';
+            };
+
+            return (
+                <>
+                    {/* Header */}
+                    <header className="header">
+                        <div className="header-content">
+                            <div className="header-left">
+                                <img src="./logo.jpg" alt="Alliance Insurance" className="logo" />
+                                <span className="header-title"> Self Service Portal</span>
+                            </div>
+                            <button className="staff-login-btn" onClick={handleStaffLogin}>
+                                Staff Login
+                            </button>
+                        </div>
+                    </header>
+
+                    {/* Hero Section */}
+                    <section className="hero">
+                        <div className="hero-content">
+                            <h1>Alliance Insurance Company</h1>
+                            <p>Where service still matters! Submit your claims and onboarding forms online in minutes - no account required.</p>
+                        </div>
+                    </section>
+
+                    {/* Cards Section */}
+                    <section className="cards-section">
+                        <div className="cards-container">
+                            {/* Motor Insurance Card */}
+                            <div className="form-card motor" onClick={() => handleCardClick('motor_insurance')}>
+                                <div className="card-icon">🚗</div>
+                                <h3>Motor Insurance</h3>
+                                <p>Apply for comprehensive motor vehicle insurance coverage.</p>
+                                <button className="card-btn motor">Apply for Motor Insurance</button>
+                            </div>
+
+                            {/* Travel Insurance Card */}
+                            <div className="form-card onboarding" onClick={() => handleCardClick('travel_insurance')}>
+                                <div className="card-icon">✈️</div>
+                                <h3>Travel Insurance</h3>
+                                <p>Get protected for your domestic and international travels.</p>
+                                <button className="card-btn onboarding">Apply for Travel Insurance</button>
+                            </div>
+
+                            {/* Domestic Proposal Card */}
+                            <div className="form-card motor" onClick={() => handleCardClick('domestic_proposal')}>
+                                <div className="card-icon">🏠</div>
+                                <h3>Domestic Proposal</h3>
+                                <p>Submit your domestic insurance proposal application.</p>
+                                <button className="card-btn motor">Submit Domestic Proposal</button>
+                            </div>
+
+                            {/* Hospital Cash Back Card */}
+                            <div className="form-card onboarding" onClick={() => handleCardClick('hospital_cashback')}>
+                                <div className="card-icon">🏥</div>
+                                <h3>Hospital Cash Back</h3>
+                                <p>Apply for hospital cash back insurance coverage.</p>
+                                <button className="card-btn onboarding">Apply for Hospital Cash Back</button>
+                            </div>
+
+                            {/* KYC Individual Card */}
+                            <div className="form-card onboarding" onClick={() => handleCardClick('kyc_individual')}>
+                                <div className="card-icon">👤</div>
+                                <h3>KYC - Individual</h3>
+                                <p>Complete your Know Your Customer verification as an individual.</p>
+                                <button className="card-btn onboarding">Complete KYC (Individual)</button>
+                            </div>
+
+                            {/* KYC Corporate Card */}
+                            <div className="form-card motor" onClick={() => handleCardClick('kyc_corporate')}>
+                                <div className="card-icon">🏢</div>
+                                <h3>KYC - Corporate</h3>
+                                <p>Complete your Know Your Customer verification for your business.</p>
+                                <button className="card-btn motor">Complete KYC (Corporate)</button>
+                            </div>
+
+                            {/* Motor Claim Card */}
+                            <div className="form-card onboarding" onClick={() => handleCardClick('claim')}>
+                                <div className="card-icon">🚗</div>
+                                <h3>Motor Claim</h3>
+                                <p>Already a Policy Holder? Submit your claim form for motor claim.</p>
+                                <button className="card-btn onboarding">Submit Motor Claim</button>
+                            </div>
+
+                            {/* Client Onboarding Card */}
+                            <div className="form-card motor" onClick={() => handleCardClick('onboarding')}>
+                                <div className="card-icon">📝</div>
+                                <h3>Client Onboarding</h3>
+                                <p>Complete this form to register for motor insurance coverage.</p>
+                                <button className="card-btn motor">Complete Client Onboarding</button>
+                            </div>
+                        </div>
+
+                        {/* Info Banner */}
+                        <div className="info-banner">
+                            <p><strong>For Staff Members:</strong> If you are a reviewer or administrator, please use the Staff Login button above to access the review dashboard.</p>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="footer">
+                        <p>© 2026 Alliance Insurance Company. All rights reserved.</p>
+                    </footer>
+
+                    {/* Captcha Modal */}
+                    {showModal && (
+                        <div className="modal-overlay" onClick={handleCloseModal}>
+                            <div className="modal-container" onClick={(e) => e.stopPropagation()}>
+                                <button className="modal-close" onClick={handleCloseModal}>×</button>
+
+                                <div className="modal-header">
+                                    <div className="modal-logo">
+                                        <img src="./logo.jpg" alt="Alliance Insurance Company" />
+                                    </div>
+                                    <h2>Security Verification</h2>
+                                    <p>Please verify you're human to continue</p>
+                                    <div className="security-badge">
+                                        <span>🔒</span>
+                                        <span>Secure & Encrypted</span>
+                                    </div>
+                                </div>
+
+                                <div
+                                    className="captcha-section"
+                                    onMouseMove={onDrag}
+                                    onMouseUp={endDrag}
+                                    onMouseLeave={endDrag}
+                                    onTouchMove={onDrag}
+                                    onTouchEnd={endDrag}
+                                >
+                                    <div className="slider-container" id="sliderContainer">
+                                        <div className="slider-track-text">
+                                            {isVerified ? 'Verification Successful' : 'Slide to verify'}
+                                        </div>
+                                        <div
+                                            className={`slider-progress ${isVerified ? 'success' : ''}`}
+                                            style={{ width: `${sliderPos + 25}px` }}
+                                        ></div>
+                                        <div
+                                            className={`slider-handle ${isVerified ? 'success' : ''}`}
+                                            style={{ transform: `translateX(${sliderPos}px)` }}
+                                            onMouseDown={startDrag}
+                                            onTouchStart={startDrag}
+                                        >
+                                            <span className="slider-handle-icon">
+                                                {isVerified ? '✓' : '→'}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {isVerified && (
+                                        <div className="security-badge" style={{ marginTop: '0' }}>
+                                            <span>✓</span>
+                                            <span>Redirecting...</span>
+                                        </div>
+                                    )}
+                                    {error && <div className="error-message">{error}</div>}
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+
+</html>
